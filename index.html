@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>Flashcard App</h1>
+    <p id="question"></p>
+    <input placeholder="Type your answer..." id="answerInput">
+    <button onclick="checkAnswer()">Submit</button>
+    <script>
+        let questions = ["What is 5+5?", "Capital of Egypt?", "What keyword creates a variable?"];
+        let answers = ["10", "Cairo", "let"];
+        let cardNumber = 0;
+        document.getElementById("question").innerHTML = questions[cardNumber];
+        function checkAnswer() {
+            let userGuess = document.getElementById("answerInput").value;
+            if (userGuess == answers[cardNumber]) {
+                alert("Correct! 🎉"); 
+                cardNumber = cardNumber + 1
+                document.getElementById("answerInput").value = "";
+                if (cardNumber < questions.length) {
+                    document.getElementById("question").innerHTML = questions[cardNumber];         
+                } else {
+                document.getElementById("question").innerHTML = "🏆 Game Over! You won!";
+                }
+            } else {
+                alert("Wrong! Try again ❌");
+            }
+        }
+    </script>
+</body>
+</html>
